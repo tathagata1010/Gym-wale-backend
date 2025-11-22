@@ -24,16 +24,16 @@ public class AuthService {
         }
 
         User user = User.builder()
-                .name(request.getName())
+                .username(request.getName())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(Role.USER)
+                .role(RoleType.ROLE_USER)
                 .provider("LOCAL")
                 .build();
 
         userRepository.save(user);
         String token = jwtUtils.generateToken(user.getEmail());
-        return new JwtResponse(token, user.getEmail(), user.getName());
+        return new JwtResponse(token, user.getEmail(), user.getUsername());
     }
 
     public JwtResponse login(LoginRequest request) {
@@ -45,6 +45,6 @@ public class AuthService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         String token = jwtUtils.generateToken(user.getEmail());
-        return new JwtResponse(token, user.getEmail(), user.getName());
+        return new JwtResponse(token, user.getEmail(), user.getUsername());
     }
 }
